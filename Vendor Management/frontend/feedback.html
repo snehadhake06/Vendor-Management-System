@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      width: 400px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin: 10px 0;
+    }
+
+    .stars span {
+      font-size: 30px;
+      cursor: pointer;
+      filter: grayscale(100%);
+      transition: 0.2s;
+    }
+
+    .stars span.active {
+      filter: grayscale(0%);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Give Your Feedback</h2>
+
+  <div id="orderInfo" style="
+    padding:10px;
+    border-radius:8px;
+    margin-bottom:15px;
+    text-align:left;
+    font-size:16px;
+  ">
+    Loading order details...
+  </div>
+
+  <div class="stars" id="stars">
+  <span data-value="1">⭐</span>
+  <span data-value="2">⭐</span>
+  <span data-value="3">⭐</span>
+  <span data-value="4">⭐</span>
+  <span data-value="5">⭐</span>
+</div>
+
+<input type="hidden" id="rating">
+  
+  <textarea id="comment" placeholder="Write your feedback"></textarea>
+
+  <button onclick="submitFeedback()">Submit Feedback</button>
+</div>
+
+
+<script src="js/feedback.js"></script>
+
+</body>
+</html>

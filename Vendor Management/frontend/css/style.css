@@ -1,0 +1,11 @@
+body {
+  font-family: Arial;
+  background: rgb(215, 122, 227);
+}
+
+.watermark {
+  position: absolute;
+  opacity: 0.2;
+  transform: rotate(-45deg);
+  font-size: 50px;
+}

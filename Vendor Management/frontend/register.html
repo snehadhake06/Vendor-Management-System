@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Registration</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body {
+    background: url(images/frontpage-background.jpg) no-repeat center center fixed;
+    margin: 0;
+    padding: 0;
+    background-size: cover; 
+}
+
+#registerForm {
+    width: 400px;
+    margin: 60px auto;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 40px;
+    padding-top: 20px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch; 
+    gap: 0px;
+}
+
+.form-title {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+input, select {
+    width: 100%;
+    padding: 20px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    box-sizing: border-box;  
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    border: none;
+    background: hotpink;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.5s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+label {
+    color: white;
+    font-size: 14px;
+}
+
+#vendorFields {
+  margin-top: 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+h2 {
+  padding-bottom: 10px;
+    text-align: center;
+    color: white;
+}
+
+h4 {
+  color: white;
+}
+</style>
+</head>
+<body>
+  <div id="registerForm">
+    <h2 class="form-title">Register</h2>
+
+<!-- COMMON FIELDS -->
+<input id="name" placeholder="Name" required><br><br>
+<input id="email" type="email" placeholder="Email" required><br><br>
+<div style="position: relative; width: 100%;">
+    <input type="password" id="password" placeholder="Password" required>
+    <span onclick="togglePassword()" style="position:absolute; right: 10px; top:15px; cursor:pointer;">👁️</span>
+</div><br><br>
+
+<!-- ROLE SELECT -->
+<select id="role" onchange="toggleFields()" required>
+  <option value="">Select Role</option>
+  <option value="vendor">Vendor</option>
+  <option value="client">Client</option>
+</select><br><br>
+
+<!-- VENDOR FIELDS -->
+<div id="vendorFields" style="display:none;">
+<h4>Enter Vendor Details</h4>
+  <input id="brandName" placeholder="Business Name"><br><br>
+  <select id="vendorCity">
+    <option value="">City</option>
+    <option value="mumbai">Mumbai</option>
+    <option value="pune">Pune</option>
+    <option value="nagpur">Nagpur</option>
+    <option value="thane">Thane</option>
+    <option value="kalyan">Kalyan</option>
+    <option value="bandra">Bandra</option>
+    <option value="nashik">Nashik</option>
+    <option value="dombivali">Dombivali</option>
+    <option value="kurla">Kurla</option>
+  </select><br><br>
+  <input id="year" type="number" placeholder="Starting Year"><br><br>
+
+  <select id="vendorType">
+    <option value="">Vendor Type</option>
+    <option value="flowers">Flowers</option>
+    <option value="furniture">Furniture</option>
+    <option value="catering">Catering</option>
+    <option value="fruits">Fruits</option>
+    <option value="venues">Venues</option>
+    <option value="vegetables">Vegetables</option>
+    <option value="decoration">Decoration</option>
+    <option value="lights and sound">Lights and Sound</option>
+    <option value="lights">Lights</option>
+    <option value="sound">Sound</option>
+  </select><br><br>
+
+  <h4>Enter Contact Details</h4>
+
+  <input id="vendorEmail" placeholder="Contact Email"><br><br>
+
+  <input id="vendorContact" placeholder="Contact Number"><br><br>
+
+  <h4>Enter Products' / Services' Images</h4>
+
+  <label>Upload Images:</label><br>
+  <input type="file" id="images" multiple accept="image/*"><br><br>
+
+</div>
+
+<button type="button" onclick="handleRegister()">Register</button>
+
+</div>
+
+<script src="js/api.js"></script>
+</body>
+</html>
+

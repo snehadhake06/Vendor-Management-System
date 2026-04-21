@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vendor Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+.dashboard {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 40px;
+  font-weight: bold;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* INPUT FIELD */
+#emailBox input,
+#contactBox input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+/* INPUT FOCUS EFFECT */
+#emailBox input:focus,
+#contactBox input:focus {
+  border-color: hotpink;
+  box-shadow: 0 0 5px rgba(255,105,180,0.4);
+}
+
+/* UPDATE BUTTON */
+#emailBox button,
+#contactBox button {
+  padding: 10px 16px;
+  background: linear-gradient(45deg, hotpink, deeppink);
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+#emailBox button:hover,
+#contactBox button:hover {
+  transform: scale(1.2);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.row span {
+  font-size: 16px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 15px;
+}
+
+button {
+  margin-left: 10px;
+  padding: 8px 12px;
+  background: linear-gradient(45deg, hotpink, deeppink);
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.2);
+}
+
+.hidden {
+  display: none;
+}
+
+#images img {
+  width: 120px;
+  margin: 5px;
+  border-radius: 10px;
+}
+
+#nav {
+  width: 100px;
+  height: 40px;
+}
+
+/* ================= TOP BAR ================= */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 30px;
+}
+
+/* LEFT / CENTER / RIGHT */
+.left, .center, .right {
+  display: flex;
+  align-items: center;
+}
+
+/* CENTER TEXT */
+.center {
+  flex: 1;
+  justify-content: center;
+}
+
+.center h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+/* BUTTON SPACING */
+.right {
+  gap: 10px;
+}
+
+/* LOGOUT BUTTON */
+.nav-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(45deg, hotpink, deeppink);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-btn:hover {
+  transform: scale(1.1);
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  background: red;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-btn:hover {
+  transform: scale(1.1);
+}
+
+    </style>
+</head>
+<body>
+ 
+  <div class="top-bar">
+
+  <!-- LEFT -->
+  <div class="left">
+    <button class="delete-btn" onclick="deleteAccount()">Delete My Account</button>
+  </div>
+
+  <!-- CENTER -->
+  <div class="center">
+    <h2>My Profile</h2>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <button class="nav-btn" onclick="logout()">Logout</button>
+  </div>
+
+</div>
+
+    <div class="dashboard">
+
+  <!-- ================= DETAILS ================= -->
+  <div class="card">
+    <h1 id="brandName">Loading...</h1>
+    <p id="basicInfo"></p>
+
+    <!-- EMAIL -->
+    <div class="row">
+  <span>Email: <span id="vendorEmail"></span></span>
+  <button onclick="toggleEdit('emailBox')">Change</button>
+</div>
+
+    <div id="emailBox" class="hidden">
+      <input type="email" id="newEmail" placeholder="New Email">
+      <button onclick="updateEmail()">Update</button>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="row">
+  <span>Contact: <span id="vendorContact"></span></span>
+  <button onclick="toggleEdit('contactBox')">Change</button>
+</div>
+
+    <div id="contactBox" class="hidden">
+      <input type="text" id="newContact" placeholder="New Contact">
+      <button onclick="updateContact()">Update</button>
+      <br>
+    </div>
+
+    <!-- IMAGES -->
+    <h3>Images</h3>
+    <div id="images"></div>
+
+    <button onclick="toggleEdit('imageBox')">Upload more images</button>
+
+    <div id="imageBox" class="hidden">
+      <br><input type="file" id="newImages" multiple>
+      <button onclick="updateImages()">Upload</button>
+    </div>
+
+  </div>
+
+  <!-- ================= ORDERS ================= -->
+
+
+  <div class="card">
+    <h2>Orders</h2>
+    <h3 id="orderStats" style="text-align:center; margin:15px 0;"></h3>
+    <div id="orders"></div>
+  </div>
+
+  <!-- ================= FEEDBACK ================= -->
+  <div class="card">
+    <h2>Feedbacks</h2>
+    <div id="feedbacks"></div>
+  </div>
+
+</div>
+
+<script src="js/vendorDashboard.js"></script>
+</body>
+</html>

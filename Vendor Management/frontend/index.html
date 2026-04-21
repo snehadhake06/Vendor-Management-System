@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: url(images/frontpage-background.jpg) no-repeat center center fixed;
+            margin: 0;
+            padding: 0;
+            background-size: cover; 
+        }
+
+        h1,h6 {
+            padding-top: 10px;
+            text-align: center;
+            color: white;
+        }   
+
+        h1 {
+            border: 20px;
+            border-color: black;
+        }
+
+        .btn-container {
+            width: 500px;
+            margin: auto;
+            display: flex;
+            flex-direction: column; 
+            align-items: center;     
+            gap: 15px;
+            margin-top: 25px;
+            background: black;
+            padding-top: 100px;
+            padding-bottom: 50px;
+        }
+
+       button {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            background: hotpink;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        .btn-container a {
+            text-decoration: none;
+            color: white;
+            flex: 1;            
+            text-align: center;
+        }
+
+       input {
+            width: 250px;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        #loginForm {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .login-text {
+            color: white;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        #regis {
+            padding-left: 25px;
+        }
+
+        .app-desc {
+            color: black;
+            text-align: center;
+            max-width: 1000px;
+            padding-top: 10px;
+            margin: 20px auto;
+            font-size: 25px;
+            }
+
+    </style>
+</head>
+<body>
+    <h6>Vendor Management System</h6>
+    <h1><b>FIND. COMPARE. CONNECT.</b></h1>
+    <p class="app-desc">Your one-stop solution for discovering trusted vendors, exploring services, and managing orders with ease and confidence.</p>
+    <div class="btn-container">
+        <h2 class="login-text">Enter your login details</h2>
+    <form id="loginForm">
+        <input id="email" type="email" placeholder="Email" required>
+            <div style="position: relative; width: 255px;">
+                <input type="password" id="password" placeholder="Password" required>
+                <span onclick="togglePassword()" style="position:absolute; right:10px; top:10px; cursor:pointer;">👁️</span>
+            </div>
+        <button id="login" type="submit">Login</button>
+        <button id="regis"><a href="register.html">Don't have a account? Register here!</a></button>
+    </form>     
+    </div>
+    <script src="js/api.js"></script>
+</body>
+</html>

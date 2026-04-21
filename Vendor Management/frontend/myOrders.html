@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px;
+    }
+
+    .order-card {
+      background: white;
+      margin: 15px;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .completed {
+      color: green;
+    }
+
+    .pending {
+      color: orange;
+    }
+
+   /* BUTTON */
+button {
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: none;
+    background: white;
+    color: black;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+button:hover {
+    background: #e60a95;
+}
+
+    .star {
+  font-size: 18px;
+  filter: grayscale(100%);
+}
+
+.star.active {
+  filter: grayscale(0%);
+}
+
+#nav {
+    width: 110px;
+    height: 40px;
+}
+  </style>
+</head>
+<body>
+    <div class="topbar" padding: 20px 20px;>
+  <button id="nav" onclick="window.location.href='browse.html'">Back</button>
+  <h2 style="text-align:center;">My Orders</h2>
+  <button id="nav" onclick="logout()">Logout</button>
+</div>
+
+<div id="orders"></div>
+
+<script src="js/myOrders.js"></script>
+</body>
+</html>

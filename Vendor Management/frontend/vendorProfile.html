@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vendor Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+
+        body {
+            margin: 0;
+        }
+
+        .profile-container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        .info {
+            color: gray;
+            margin-bottom: 15px;
+        }
+
+        /* IMAGE GALLERY */
+        .gallery {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        .gallery img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* FEEDBACK */
+        .feedback {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            background: hotpink;
+            color: white;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div style="display:flex; justify-content:flex-end; padding:10px;">
+  <button onclick="logout()">Logout</button>
+</div>
+
+<div class="profile-container">
+
+    <h2 id="brandName">Loading...</h2>
+    <p class="info" id="basicInfo"></p>
+
+    <!-- IMAGES -->
+    <div class="gallery" id="images"></div>
+
+    <!-- CONTACT -->
+    <h3>Contact</h3>
+    <p id="contact"></p>
+
+    <!-- FEEDBACK -->
+    <h3>Ratings & Feedback</h3>
+    <div id="feedbacks"></div>
+
+    <br>
+    <button onclick="goToOrder()">Place Order</button>
+
+</div>
+
+<script src="js/profile.js"></script>
+</body>
+</html>
